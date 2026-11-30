@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ui, type Locale } from '../i18n/ui';
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import portrait from '../assets/portrait.jpg';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<Layout locale={locale} page="home">
+  <div class="about-section">
+    <div class="profile-header">
+      <Image
+        src={portrait}
+        alt="Robert Chen"
+        class="profile-image"
+        width={120}
+        height={120}
+        widths={[100, 120, 200, 240]}
+        sizes="(max-width: 600px) 100px, 120px"
+        format="webp"
+        fit="cover"
+        loading="eager"
+      />
+      <div class="profile-info">
+        <h1>Robert Chen, PhD</h1>
+        <p class="tagline">{t.home.tagline}</p>
+        <div class="social-links">
+          <a href="mailto:robert.chen@icahn.mssm.edu">{t.home.email}</a>
+          <a href="https://github.com/robchiral" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=q_6fxEMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/robchiral/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://orcid.org/0000-0001-7472-8342" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>{t.home.about}</h2>
+      <p>{t.home.bio}</p>
+    </section>
+
+    <section>
+      <h2>{t.home.selected}</h2>
+      <ul>
+        <li>
+          <div class="publication-title" lang="en">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42268736/" target="_blank" rel="noopener">Large-scale evaluation of five large language models in anesthesia decision-making for hip fracture surgery.</a>
+          </div>
+          <div class="publication-journal" lang="en">Anesthesia &amp; Analgesia, 2026.</div>
+        </li>
+        <li>
+          <div class="publication-title" lang="en">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40714005/" target="_blank" rel="noopener">Genetic analyses of eight complex diseases using predicted continuous representations of disease.</a>
+          </div>
+          <div class="publication-journal" lang="en">Cell Reports Methods, 2025.</div>
+        </li>
+      </ul>
+      <p class="section-more"><a href={getRelativeLocaleUrl(locale, 'research')}>{t.home.allResearch}</a></p>
+    </section>
+
+    <section>
+      <h2>{t.home.software}</h2>
+      <ul>
+        <li><a href="https://robche.com/AnaSim/" target="_blank" rel="noopener">AnaSim</a>, {t.home.anasim}</li>
+        <li><a href="https://gasbank.org" target="_blank" rel="noopener">GasBank</a>, {t.home.gasbank}</li>
+      </ul>
+      <p class="section-more"><a href={getRelativeLocaleUrl(locale, 'software')}>{t.home.allSoftware}</a></p>
+    </section>
+
+    <section>
+      <h2>{t.home.education}</h2>
+      <ul>
+        <li>{t.home.phdBefore}<a href="https://labs.icahn.mssm.edu/dolab/" target="_blank" rel="noopener">{t.home.phdLab}</a>{t.home.phdAfter}</li>
+        <li>{t.home.pennBefore}<a href="https://vagelosmls.sas.upenn.edu/" target="_blank" rel="noopener">{t.home.pennScholar}</a>{t.home.pennAfter}</li>
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .section-more { margin-top: 0.75rem; }
+</style>

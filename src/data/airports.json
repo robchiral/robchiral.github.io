@@ -1,0 +1,218 @@
+{
+  "AMS": {
+    "name": "Amsterdam Airport Schiphol",
+    "city": "Amsterdam",
+    "coords": [
+      52.308601,
+      4.76389
+    ]
+  },
+  "BCN": {
+    "name": "Josep Tarradellas Barcelona-El Prat Airport",
+    "city": "Barcelona",
+    "coords": [
+      41.2971,
+      2.07846
+    ]
+  },
+  "BER": {
+    "name": "Berlin Brandenburg Airport",
+    "city": "Berlin",
+    "coords": [
+      52.361738,
+      13.502341
+    ]
+  },
+  "BOG": {
+    "name": "El Dorado International Airport",
+    "city": "Bogota",
+    "coords": [
+      4.70159,
+      -74.1469
+    ]
+  },
+  "BOS": {
+    "name": "Boston Logan International Airport",
+    "city": "Boston",
+    "coords": [
+      42.36197,
+      -71.0079
+    ]
+  },
+  "DCA": {
+    "name": "Ronald Reagan Washington National Airport",
+    "city": "Washington",
+    "coords": [
+      38.8521,
+      -77.037697
+    ]
+  },
+  "DEN": {
+    "name": "Denver International Airport",
+    "city": "Denver",
+    "coords": [
+      39.860027,
+      -104.673792
+    ]
+  },
+  "EWR": {
+    "name": "Newark Liberty International Airport",
+    "city": "Newark",
+    "coords": [
+      40.6894,
+      -74.170545
+    ]
+  },
+  "FRA": {
+    "name": "Frankfurt Main Airport",
+    "city": "Frankfurt am Main",
+    "coords": [
+      50.026706,
+      8.55835
+    ]
+  },
+  "GVA": {
+    "name": "Geneva International Airport",
+    "city": "Geneva",
+    "coords": [
+      46.238098,
+      6.10895
+    ]
+  },
+  "HEL": {
+    "name": "Helsinki Vantaa Airport",
+    "city": "Helsinki",
+    "coords": [
+      60.318363,
+      24.963341
+    ]
+  },
+  "JFK": {
+    "name": "John F. Kennedy International Airport",
+    "city": "New York",
+    "coords": [
+      40.639447,
+      -73.779317
+    ]
+  },
+  "KEF": {
+    "name": "Keflavik International Airport",
+    "city": "Reykjavík",
+    "coords": [
+      63.985001,
+      -22.6056
+    ]
+  },
+  "LAX": {
+    "name": "Los Angeles International Airport",
+    "city": "Los Angeles",
+    "coords": [
+      33.942501,
+      -118.407997
+    ]
+  },
+  "LGA": {
+    "name": "LaGuardia Airport",
+    "city": "New York",
+    "coords": [
+      40.777199,
+      -73.872597
+    ]
+  },
+  "LHR": {
+    "name": "London Heathrow Airport",
+    "city": "London",
+    "coords": [
+      51.470748,
+      -0.459909
+    ]
+  },
+  "LIS": {
+    "name": "Lisbon Humberto Delgado Airport",
+    "city": "Lisbon",
+    "coords": [
+      38.7813,
+      -9.13592
+    ]
+  },
+  "MAD": {
+    "name": "Adolfo Suárez Madrid–Barajas Airport",
+    "city": "Madrid",
+    "coords": [
+      40.493407,
+      -3.572249
+    ]
+  },
+  "MEX": {
+    "name": "Mexico City Benito Juárez International Airport",
+    "city": "Mexico City",
+    "coords": [
+      19.435822,
+      -99.07033
+    ]
+  },
+  "MXP": {
+    "name": "Milan Malpensa International Airport",
+    "city": "Milan",
+    "coords": [
+      45.6306,
+      8.72811
+    ]
+  },
+  "PHL": {
+    "name": "Philadelphia International Airport",
+    "city": "Philadelphia",
+    "coords": [
+      39.8719,
+      -75.2411
+    ]
+  },
+  "PVG": {
+    "name": "Shanghai Pudong International Airport",
+    "city": "Shanghai",
+    "coords": [
+      31.1434,
+      121.805
+    ]
+  },
+  "RVN": {
+    "name": "Rovaniemi Airport",
+    "city": "Rovaniemi",
+    "coords": [
+      66.563327,
+      25.829751
+    ]
+  },
+  "SFO": {
+    "name": "San Francisco International Airport",
+    "city": "San Francisco",
+    "coords": [
+      37.619806,
+      -122.374821
+    ]
+  },
+  "SVQ": {
+    "name": "Seville Airport",
+    "city": "Seville",
+    "coords": [
+      37.417999,
+      -5.89311
+    ]
+  },
+  "VIE": {
+    "name": "Vienna International Airport",
+    "city": "Vienna",
+    "coords": [
+      48.110298,
+      16.5697
+    ]
+  },
+  "YUL": {
+    "name": "Montreal / Pierre Elliott Trudeau International Airport",
+    "city": "Montréal",
+    "coords": [
+      45.467837,
+      -73.742294
+    ]
+  }
+}

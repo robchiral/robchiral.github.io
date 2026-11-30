@@ -1,0 +1,278 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui, type Locale } from '../i18n/ui';
+import { presentations, publications, topicOrder } from '../data/research';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+
+const indexedPublications = publications.map((pub, order) => ({ ...pub, order }));
+const firstAuthorCount = publications.filter(pub => pub.authorship === 'first').length;
+const oralCount = presentations.filter(pres => pres.type === 'oral').length;
+const posterCount = presentations.length - oralCount;
+const groupedByTopic = topicOrder.map(topic => ({
+  topic,
+  label: t.research.topics[topic],
+  items: indexedPublications.filter(pub => pub.topic === topic),
+}));
+
+const viewData = {
+  topicOrder,
+  topicLabels: t.research.topics,
+  authorshipOrder: ['first', 'co'] as const,
+  authorshipLabels: {
+    first: t.research.firstAuthor,
+    co: t.research.coAuthor,
+  },
+};
+---
+
+<Layout
+  locale={locale}
+  page="research"
+  keywords="Robert Chen publications, personalized anesthesia, perioperative medicine, physiological simulation, machine learning healthcare, genomics, drug target discovery"
+>
+  <h1>{t.nav.research}</h1>
+
+  <section class="research-direction" id="direction">
+    <h2>{t.research.directionHeading}</h2>
+    <p>{t.research.directionP1}</p>
+    <p>
+      {t.research.directionP2Before}<a href={`${getRelativeLocaleUrl(locale, 'software')}#anasim`}>{t.research.directionP2Link}</a>{t.research.directionP2After}
+    </p>
+  </section>
+
+  <section class="research-section" id="publications">
+    <div class="section-header">
+      <h2>{t.research.publications}</h2>
+      <p class="section-meta">
+        {t.research.publicationsSummary(publications.length, firstAuthorCount)} · <a href="https://scholar.google.com/citations?user=q_6fxEMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      </p>
+    </div>
+
+    <div class="publication-views" role="group" aria-label={t.research.groupBy}>
+      <button type="button" data-research-view="topic" aria-pressed="true" aria-controls="publications-list">{t.research.byTopic}</button>
+      <button type="button" data-research-view="authorship" aria-pressed="false" aria-controls="publications-list">{t.research.byAuthorship}</button>
+    </div>
+
+    <div id="publications-list">
+      {groupedByTopic.map(group => (
+        <section class="publication-group">
+          <h3>{group.label} ({group.items.length})</h3>
+          {group.items.map(pub => (
+            <div
+              class="research-item"
+              data-pub-item
+              data-topic={pub.topic}
+              data-authorship={pub.authorship}
+              data-order={pub.order}
+            >
+              <div class="item-aside">
+                <span class="item-year">{pub.year}</span>
+              </div>
+              <div class="item-body">
+                <div class="publication-title">
+                  <a lang="en" href={pub.url} target="_blank" rel="noopener">{pub.title}</a>
+                </div>
+                <div class="publication-authors">
+                  {pub.authorsBefore}<strong>R. Chen</strong>{pub.authorsAfter}
+                </div>
+                <div class="publication-journal">
+                  {pub.journal}{pub.featured && <span class="publication-status"> · {t.research.featured}</span>}
+                </div>
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="research-section" id="presentations">
+    <div class="section-header">
+      <h2>{t.research.presentations}</h2>
+      <p class="section-meta">{t.research.presentationsSummary(oralCount, posterCount)}</p>
+    </div>
+
+    <div class="presentations-list">
+      {presentations.map(pres => (
+        <div class="research-item">
+          <div class="item-aside">
+            <span class="item-year">{pres.year}</span>
+            <span class="item-type">{pres.type === 'oral' ? t.research.oral : t.research.poster}</span>
+          </div>
+          <div class="item-body">
+            <div class="publication-title">
+              <a lang="en" href={pres.url} target="_blank" rel="noopener">{pres.title}</a>
+            </div>
+            <div class="publication-authors">
+              {pres.authorsBefore}<strong>R. Chen</strong>{pres.authorsAfter}
+            </div>
+            <div class="publication-journal">
+              {pres.venue}{pres.award && <span class="publication-status"> · {pres.award}</span>}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script id="research-view-data" type="application/json" set:html={JSON.stringify(viewData).replaceAll('<', '\\u003c')} />
+  <script>
+    import '../scripts/research-view';
+  </script>
+</Layout>
+
+<style>
+  .research-direction h2 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .research-direction p {
+    margin-bottom: 0.875rem;
+  }
+
+  .research-direction p:last-child {
+    margin-bottom: 0;
+  }
+
+  .research-section {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .section-header h2 {
+    margin: 0;
+  }
+
+  .section-meta {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 0.9rem;
+  }
+
+  .publication-views {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.625rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .publication-views button {
+    margin-bottom: -1px;
+    padding: 0.45rem 0.125rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--secondary);
+    background: transparent;
+    font: inherit;
+    font-size: 0.925rem;
+    cursor: pointer;
+  }
+
+  .publication-views button[aria-pressed="true"] {
+    color: var(--fg);
+    border-bottom-color: var(--accent);
+  }
+
+  .publication-views button:hover {
+    color: var(--accent);
+  }
+
+  .publication-views button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  #publications-list :global(.publication-group) {
+    margin-top: 1.25rem;
+  }
+
+  #publications-list :global(.publication-group + .publication-group) {
+    margin-top: 1.75rem;
+  }
+
+  #publications-list :global(.publication-group h3) {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .presentations-list {
+    margin-top: 0.5rem;
+  }
+
+  .research-item {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0 1.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .research-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .item-aside {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.125rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-type {
+    font-size: 0.8rem;
+  }
+
+  .item-body {
+    min-width: 0;
+  }
+
+  .item-body .publication-title {
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.15rem;
+  }
+
+  .item-body .publication-authors {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 0.1rem;
+  }
+
+  .item-body .publication-journal {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 600px) {
+    .research-item {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+
+    .item-aside {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-top: 0;
+    }
+  }
+</style>

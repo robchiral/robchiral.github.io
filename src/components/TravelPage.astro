@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ui, type Locale } from '../i18n/ui';
+import TravelMap from './TravelMap.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<Layout locale={locale} page="travel">
+  <h1>{t.nav.travel}</h1>
+  <TravelMap locale={locale} />
+
+  <section class="travel-favorites" aria-labelledby="favorites-heading">
+    <h2 id="favorites-heading">{t.travel.favoritesHeading}</h2>
+    <div class="favorites-grid">
+      {t.travel.favorites.map(item => (
+        <button type="button" class="favorite-card" data-travel-favorite={item.target}>
+          <span class="favorite-top">
+            <span class="favorite-category">{item.category}</span>
+            <span class="favorite-code">{item.code}</span>
+          </span>
+          <span class="favorite-value">{item.value}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .travel-favorites {
+    margin-top: 2rem;
+  }
+
+  .travel-favorites h2 {
+    margin: 0 0 0.875rem 0;
+  }
+
+  .favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .favorite-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .favorite-card:hover {
+    border-color: var(--accent);
+    background: var(--code-bg);
+  }
+
+  .favorite-card:hover .favorite-value {
+    color: var(--accent);
+  }
+
+  .favorite-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .favorite-category {
+    color: var(--secondary);
+    font-size: 0.8rem;
+  }
+
+  .favorite-code {
+    color: var(--secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .favorite-value {
+    font-size: 0.975rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: color 0.15s;
+  }
+
+  @media (max-width: 640px) {
+    .favorites-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .favorites-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
